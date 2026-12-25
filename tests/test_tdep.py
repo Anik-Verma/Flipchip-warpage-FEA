@@ -1,4 +1,4 @@
-"""Tests for Step 3B single-element incremental superposition checks."""
+"""Tests for single-element incremental superposition checks."""
 
 from __future__ import annotations
 

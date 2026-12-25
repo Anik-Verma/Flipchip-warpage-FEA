@@ -1,4 +1,4 @@
-"""Step 3A: 3D quarter-symmetry flip-chip warpage model (constant properties)."""
+"""3D quarter-symmetry flip-chip warpage model (constant properties)."""
 
 from __future__ import annotations
 
@@ -228,14 +228,14 @@ def main() -> None:
 
     die_fine = float(rows[2]["die_warpage_mm"])
     if die_fine <= 0.0:
-        raise RuntimeError(f"Step 3A FAIL: fine-mesh die warpage must be positive, got {die_fine}")
+        raise RuntimeError(f"Package model FAIL: fine-mesh die warpage must be positive, got {die_fine}")
     if pkg_chg >= 2.0:
         raise RuntimeError(
-            f"Step 3A FAIL: medium->fine package warpage change {pkg_chg:.4f}% >= 2.0%"
+            f"Package model FAIL: medium->fine package warpage change {pkg_chg:.4f}% >= 2.0%"
         )
     if die_chg >= 2.0:
         raise RuntimeError(
-            f"Step 3A FAIL: medium->fine die warpage change {die_chg:.4f}% >= 2.0%"
+            f"Package model FAIL: medium->fine die warpage change {die_chg:.4f}% >= 2.0%"
         )
 
 

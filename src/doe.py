@@ -1,4 +1,4 @@
-"""Step 4: 12-case full-factorial DOE (die thickness x underfill CTE below Tg)."""
+"""12-case full-factorial DOE (die thickness x underfill CTE below Tg)."""
 
 from __future__ import annotations
 
@@ -360,7 +360,7 @@ def main() -> None:
             existing[key] = r
             _write_doe_csv(DOE_CSV, rows)
 
-    # Check 1: Baseline (0.5 mm, 30e-6) vs Step 3C S2
+    # Check 1: Baseline (0.5 mm, 30e-6) vs corner-stress S2 reference
     ref = _read_step3c_s2_baseline()
     base = next(
         r for r in rows
@@ -371,7 +371,7 @@ def main() -> None:
         "shear_pct": 100.0 * abs(base["shear_mpa"] - ref["shear_mpa"]) / abs(ref["shear_mpa"]),
         "die_warpage_pct": 100.0 * abs(base["die_warpage_mm"] - ref["die_warpage_mm"]) / abs(ref["die_warpage_mm"]),
     }
-    print(f"\nBaseline vs Step 3C S2: {base_diffs}")
+    print(f"\nBaseline vs reference S2: {base_diffs}")
 
     # Check 2: Force balance and symmetry across all 12 cases
     max_fb = max(r["force_balance_pct"] for r in rows)
@@ -450,11 +450,11 @@ def main() -> None:
     CHECKS_JSON.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"\nSaved {DOE_CSV}, {CHECKS_JSON}, and DOE figures.")
 
-    # Enforce Step 4 pass criteria
+    # Enforce DOE pass criteria
     failures: list[str] = []
     for k, v in base_diffs.items():
         if v >= 0.01:
-            failures.append(f"Baseline vs Step 3C S2 {k}={v:.5f}% >= 0.01%")
+            failures.append(f"Baseline vs reference S2 {k}={v:.5f}% >= 0.01%")
     for r in rows:
         if r["force_balance_pct"] >= 0.5:
             failures.append(
@@ -479,7 +479,7 @@ def main() -> None:
         if rec["s3l"]["sym_diff_pct"] >= 0.5:
             failures.append(f"{tag} txz/tyz diff {rec['s3l']['sym_diff_pct']:.4f}% >= 0.5%")
     if failures:
-        raise RuntimeError("Step 4 FAIL:\n  - " + "\n  - ".join(failures))
+        raise RuntimeError("DOE FAIL:\n  - " + "\n  - ".join(failures))
 
 
 if __name__ == "__main__":

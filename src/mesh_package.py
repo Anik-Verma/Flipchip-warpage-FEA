@@ -73,7 +73,7 @@ class PackageMeshSpec:
     edge_progression: float = 1.0
 
 
-# Step 3A standard levels (split at x, y = 5.0, refine toward die edge/corner)
+# Standard package mesh levels (split at x, y = 5.0, refine toward die edge/corner)
 PACKAGE_LEVELS: dict[str, PackageMeshSpec] = {
     "coarse": PackageMeshSpec(
         x_splits=(0.0, 5.0, 10.0),
@@ -101,7 +101,7 @@ PACKAGE_LEVELS: dict[str, PackageMeshSpec] = {
     ),
 }
 
-# Step 3C stress mesh levels (block boundaries at x, y = 4.8 and 5.2)
+# Stress mesh levels (block boundaries at x, y = 4.8 and 5.2)
 STRESS_LEVELS: dict[str, PackageMeshSpec] = {
     "S1": PackageMeshSpec(
         x_splits=(0.0, 4.8, 5.0, 5.2, 10.0),
@@ -127,7 +127,7 @@ STRESS_LEVELS: dict[str, PackageMeshSpec] = {
         nz_die=4,
         edge_progression=1.0,
     ),
-    # Lighter stress-check mesh referenced in Step 4 if S3 is too heavy
+    # Lighter stress-check mesh for extreme DOE cases
     "S3L": PackageMeshSpec(
         x_splits=(0.0, 4.8, 5.0, 5.2, 10.0),
         x_divs=(18, 6, 6, 11),

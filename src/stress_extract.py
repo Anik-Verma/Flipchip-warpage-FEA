@@ -1,4 +1,4 @@
-"""Step 3C: Volume-averaged corner peel and shear stress at the die-underfill interface."""
+"""Volume-averaged corner peel and shear stress at the die-underfill interface."""
 
 from __future__ import annotations
 
@@ -271,7 +271,7 @@ def _read_step3b_fine_die_warpage() -> float:
         for row in csv.DictReader(fh):
             if row["case"] == "temperature-dependent" and row["mesh"] == "fine":
                 return float(row["die_warpage_mm"])
-    raise RuntimeError(f"Step 3B fine temperature-dependent row not found in {STEP3B_CSV}")
+    raise RuntimeError(f"Temperature-dependent fine-mesh row not found in {STEP3B_CSV}")
 
 
 def main() -> None:
@@ -330,19 +330,19 @@ def main() -> None:
     die_3b = _read_step3b_fine_die_warpage()
     die_diff = 100.0 * abs(float(r_s3["die_warpage"]) - die_3b) / abs(die_3b)
     print(f"\nS2 -> S3 (a=0.2): szz change={szz_chg:.3f}%, shear change={shr_chg:.3f}%")
-    print(f"S3 die warpage vs Step 3B fine: {die_diff:.4f}%")
+    print(f"S3 die warpage vs temperature-dependent fine: {die_diff:.4f}%")
 
     plot_stress_convergence(all_rows, CONVERGENCE_PNG)
     print(f"Saved {RESULTS_CSV} and {CONVERGENCE_PNG}")
 
-    # Enforce Step 3C pass criteria
+    # Enforce corner stress convergence and symmetry pass criteria
     if szz_chg >= 5.0:
         raise RuntimeError(
-            f"Step 3C FAIL: S2->S3 szz change (a=0.2) {szz_chg:.3f}% >= 5.0%"
+            f"Corner stress FAIL: S2->S3 szz change (a=0.2) {szz_chg:.3f}% >= 5.0%"
         )
     if shr_chg >= 5.0:
         raise RuntimeError(
-            f"Step 3C FAIL: S2->S3 shear change (a=0.2) {shr_chg:.3f}% >= 5.0%"
+            f"Corner stress FAIL: S2->S3 shear change (a=0.2) {shr_chg:.3f}% >= 5.0%"
         )
     for r in all_rows:
         sym_diff = (
@@ -352,11 +352,11 @@ def main() -> None:
         )
         if sym_diff >= 0.5:
             raise RuntimeError(
-                f"Step 3C FAIL: {r['mesh']} a={r['a']} txz/tyz diff {sym_diff:.4f}% >= 0.5%"
+                f"Corner stress FAIL: {r['mesh']} a={r['a']} txz/tyz diff {sym_diff:.4f}% >= 0.5%"
             )
     if die_diff >= 1.0:
         raise RuntimeError(
-            f"Step 3C FAIL: S3 die warpage vs Step 3B fine diff {die_diff:.4f}% >= 1.0%"
+            f"Corner stress FAIL: S3 die warpage vs temperature-dependent fine diff {die_diff:.4f}% >= 1.0%"
         )
 
 

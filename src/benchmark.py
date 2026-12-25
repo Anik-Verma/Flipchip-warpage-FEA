@@ -131,14 +131,14 @@ def main() -> None:
     print(f"Medium -> fine curvature change: {rel_change:.4f}%")
 
     if k_fine >= 0.0:
-        raise RuntimeError(f"Step 2 FAIL: fine-mesh curvature must be negative, got {k_fine}")
+        raise RuntimeError(f"Strip benchmark FAIL: fine-mesh curvature must be negative, got {k_fine}")
     if fine_err_pct >= 2.0:
         raise RuntimeError(
-            f"Step 2 FAIL: fine-mesh curvature error {fine_err_pct:.4f}% >= 2.0%"
+            f"Strip benchmark FAIL: fine-mesh curvature error {fine_err_pct:.4f}% >= 2.0%"
         )
     if rel_change >= 0.5:
         raise RuntimeError(
-            f"Step 2 FAIL: medium->fine curvature change {rel_change:.4f}% >= 0.5%"
+            f"Strip benchmark FAIL: medium->fine curvature change {rel_change:.4f}% >= 0.5%"
         )
 
 

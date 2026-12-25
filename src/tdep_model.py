@@ -1,4 +1,4 @@
-"""Step 3B: Temperature-dependent underfill via incremental superposition."""
+"""Temperature-dependent underfill via incremental superposition."""
 
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ TDEP_INTERVALS: tuple[ThermalInterval, ...] = (
     ThermalInterval("below_tg", 120.0, 25.0, uf_E=9000.0, uf_nu=0.33, uf_alpha=30.0e-6),
 )
 
-# Cold-only two-interval schedule (must reproduce Step 3A constant-property solve)
+# Cold-only two-interval schedule (must reproduce constant-property solve)
 CONSTANT_TWO_INTERVALS: tuple[ThermalInterval, ...] = (
     ThermalInterval("const_1", 165.0, 120.0, uf_E=9000.0, uf_nu=0.33, uf_alpha=30.0e-6),
     ThermalInterval("const_2", 120.0, 25.0, uf_E=9000.0, uf_nu=0.33, uf_alpha=30.0e-6),
@@ -405,7 +405,7 @@ def main() -> None:
     fine_mesh = build_package_mesh(PACKAGE_LEVELS["fine"], geom=geom)
 
     print("\n=== Package verification runs ===")
-    # 1. Constant properties in two intervals vs Step 3A fine
+    # 1. Constant properties in two intervals vs constant-property fine mesh
     d_const_f, _, _, _ = run_superposition_case(
         "fine_const_2iv", fine_mesh, CONSTANT_TWO_INTERVALS, WORK_DIR, geom=geom
     )
@@ -414,11 +414,11 @@ def main() -> None:
     err_pkg_3a = abs(pkg_cf - pkg_3a) / abs(pkg_3a) * 100.0
     err_die_3a = abs(die_cf - die_3a) / abs(die_3a) * 100.0
     print(
-        f"Cold 2-interval vs Step 3A fine: pkg err={err_pkg_3a:.5f}%, die err={err_die_3a:.5f}%"
+        f"Cold 2-interval vs constant fine: pkg err={err_pkg_3a:.5f}%, die err={err_die_3a:.5f}%"
     )
     if err_pkg_3a >= 0.01 or err_die_3a >= 0.01:
         raise RuntimeError(
-            f"Step 3B FAIL: cold 2-interval vs Step 3A fine exceeded 0.01% "
+            f"Temperature-dependent model FAIL: cold 2-interval vs constant fine exceeded 0.01% "
             f"(pkg={err_pkg_3a:.5f}%, die={err_die_3a:.5f}%)"
         )
 
@@ -440,7 +440,7 @@ def main() -> None:
     )
     if split_err_pkg >= 0.01 or split_err_die >= 0.01:
         raise RuntimeError(
-            f"Step 3B FAIL: medium split 120->25 check exceeded 0.01% "
+            f"Temperature-dependent model FAIL: medium split 120->25 check exceeded 0.01% "
             f"(pkg={split_err_pkg:.5f}%, die={split_err_die:.5f}%)"
         )
 
@@ -469,11 +469,11 @@ def main() -> None:
     )
     if split_err_pkg_f >= 0.01 or split_err_die_f >= 0.01:
         raise RuntimeError(
-            f"Step 3B FAIL: fine split 120->25 check exceeded 0.01% "
+            f"Temperature-dependent model FAIL: fine split 120->25 check exceeded 0.01% "
             f"(pkg={split_err_pkg_f:.5f}%, die={split_err_die_f:.5f}%)"
         )
 
-    # Constant medium from Step 3A csv for completeness
+    # Constant medium from constant-property CSV for completeness
     with STEP3A_CSV.open("r", encoding="utf-8") as fh:
         rows_3a = {r["level"]: r for r in csv.DictReader(fh)}
 
@@ -488,7 +488,7 @@ def main() -> None:
     print(f"T-dep medium -> fine change: pkg={med_to_fine_pkg:.4f}%, die={med_to_fine_die:.4f}%")
     if med_to_fine_pkg >= 2.0 or med_to_fine_die >= 2.0:
         raise RuntimeError(
-            f"Step 3B FAIL: medium->fine warpage change exceeded 2.0% "
+            f"Temperature-dependent model FAIL: medium->fine warpage change exceeded 2.0% "
             f"(pkg={med_to_fine_pkg:.4f}%, die={med_to_fine_die:.4f}%)"
         )
 

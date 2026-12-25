@@ -1,4 +1,4 @@
-"""Tests for Step 3A 3D quarter-symmetry flip-chip mesh and package model."""
+"""Tests for the 3D quarter-symmetry flip-chip mesh and package model."""
 
 from __future__ import annotations
 

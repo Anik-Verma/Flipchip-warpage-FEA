@@ -1,4 +1,4 @@
-"""Tests for the Step 2 3D bi-material strip mesh and CalculiX benchmark."""
+"""Tests for the 3D bi-material strip mesh and CalculiX benchmark."""
 
 from __future__ import annotations
 
