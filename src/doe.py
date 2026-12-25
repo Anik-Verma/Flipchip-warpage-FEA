@@ -450,6 +450,37 @@ def main() -> None:
     CHECKS_JSON.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"\nSaved {DOE_CSV}, {CHECKS_JSON}, and DOE figures.")
 
+    # Enforce Step 4 pass criteria
+    failures: list[str] = []
+    for k, v in base_diffs.items():
+        if v >= 0.01:
+            failures.append(f"Baseline vs Step 3C S2 {k}={v:.5f}% >= 0.01%")
+    for r in rows:
+        if r["force_balance_pct"] >= 0.5:
+            failures.append(
+                f"Case (t={r['die_thickness_mm']:.2f}, CTE={r['uf_cte_below_tg']*1e6:.0f}) "
+                f"force balance {r['force_balance_pct']:.4f}% >= 0.5%"
+            )
+        if r["sym_diff_pct"] >= 0.5:
+            failures.append(
+                f"Case (t={r['die_thickness_mm']:.2f}, CTE={r['uf_cte_below_tg']*1e6:.0f}) "
+                f"txz/tyz diff {r['sym_diff_pct']:.4f}% >= 0.5%"
+            )
+    for rec in s3l_checks:
+        tag = f"S3L ({rec['die_thickness_mm']:.2f}, {rec['uf_cte_below_tg']*1e6:.0f})"
+        if rec["die_warpage_diff_pct"] >= 5.0:
+            failures.append(f"{tag} die warpage diff {rec['die_warpage_diff_pct']:.3f}% >= 5.0%")
+        if rec["szz_diff_pct"] >= 5.0:
+            failures.append(f"{tag} szz diff {rec['szz_diff_pct']:.3f}% >= 5.0%")
+        if rec["shear_diff_pct"] >= 5.0:
+            failures.append(f"{tag} shear diff {rec['shear_diff_pct']:.3f}% >= 5.0%")
+        if rec["s3l"]["force_balance_pct"] >= 0.5:
+            failures.append(f"{tag} force balance {rec['s3l']['force_balance_pct']:.4f}% >= 0.5%")
+        if rec["s3l"]["sym_diff_pct"] >= 0.5:
+            failures.append(f"{tag} txz/tyz diff {rec['s3l']['sym_diff_pct']:.4f}% >= 0.5%")
+    if failures:
+        raise RuntimeError("Step 4 FAIL:\n  - " + "\n  - ".join(failures))
+
 
 if __name__ == "__main__":
     main()

@@ -126,8 +126,20 @@ def main() -> None:
 
     k_med = float(rows[1]["fea_curvature"])
     k_fine = float(rows[2]["fea_curvature"])
+    fine_err_pct = abs(float(rows[2]["error_pct"]))
     rel_change = 100.0 * abs(k_fine - k_med) / abs(k_fine)
     print(f"Medium -> fine curvature change: {rel_change:.4f}%")
+
+    if k_fine >= 0.0:
+        raise RuntimeError(f"Step 2 FAIL: fine-mesh curvature must be negative, got {k_fine}")
+    if fine_err_pct >= 2.0:
+        raise RuntimeError(
+            f"Step 2 FAIL: fine-mesh curvature error {fine_err_pct:.4f}% >= 2.0%"
+        )
+    if rel_change >= 0.5:
+        raise RuntimeError(
+            f"Step 2 FAIL: medium->fine curvature change {rel_change:.4f}% >= 0.5%"
+        )
 
 
 if __name__ == "__main__":

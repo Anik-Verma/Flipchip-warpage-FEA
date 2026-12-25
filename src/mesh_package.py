@@ -109,7 +109,7 @@ STRESS_LEVELS: dict[str, PackageMeshSpec] = {
         nz_sub=4,
         nz_uf=2,
         nz_die=3,
-        edge_progression=1.08,
+        edge_progression=1.0,
     ),
     "S2": PackageMeshSpec(
         x_splits=(0.0, 4.8, 5.0, 5.2, 10.0),
@@ -117,7 +117,7 @@ STRESS_LEVELS: dict[str, PackageMeshSpec] = {
         nz_sub=4,
         nz_uf=4,
         nz_die=3,
-        edge_progression=1.06,
+        edge_progression=1.0,
     ),
     "S3": PackageMeshSpec(
         x_splits=(0.0, 4.8, 5.0, 5.2, 10.0),
@@ -125,7 +125,7 @@ STRESS_LEVELS: dict[str, PackageMeshSpec] = {
         nz_sub=6,
         nz_uf=6,
         nz_die=4,
-        edge_progression=1.05,
+        edge_progression=1.0,
     ),
     # Lighter stress-check mesh referenced in Step 4 if S3 is too heavy
     "S3L": PackageMeshSpec(
@@ -134,7 +134,7 @@ STRESS_LEVELS: dict[str, PackageMeshSpec] = {
         nz_sub=5,
         nz_uf=6,
         nz_die=4,
-        edge_progression=1.05,
+        edge_progression=1.0,
     ),
 }
 

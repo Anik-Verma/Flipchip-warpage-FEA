@@ -416,6 +416,11 @@ def main() -> None:
     print(
         f"Cold 2-interval vs Step 3A fine: pkg err={err_pkg_3a:.5f}%, die err={err_die_3a:.5f}%"
     )
+    if err_pkg_3a >= 0.01 or err_die_3a >= 0.01:
+        raise RuntimeError(
+            f"Step 3B FAIL: cold 2-interval vs Step 3A fine exceeded 0.01% "
+            f"(pkg={err_pkg_3a:.5f}%, die={err_die_3a:.5f}%)"
+        )
 
     # 2. Temperature-dependent on medium and fine
     d_tdep_m, _, _, t_m = run_superposition_case(
@@ -433,6 +438,11 @@ def main() -> None:
     print(
         f"Split 120->25 check (medium): pkg diff={split_err_pkg:.5f}%, die diff={split_err_die:.5f}%"
     )
+    if split_err_pkg >= 0.01 or split_err_die >= 0.01:
+        raise RuntimeError(
+            f"Step 3B FAIL: medium split 120->25 check exceeded 0.01% "
+            f"(pkg={split_err_pkg:.5f}%, die={split_err_die:.5f}%)"
+        )
 
     # Fine temperature-dependent with stress output saved to disk for later reference
     d_tdep_f, hdr_f, stress_f, t_f = run_superposition_case(
@@ -457,6 +467,11 @@ def main() -> None:
     print(
         f"Split 120->25 check (fine):   pkg diff={split_err_pkg_f:.5f}%, die diff={split_err_die_f:.5f}%"
     )
+    if split_err_pkg_f >= 0.01 or split_err_die_f >= 0.01:
+        raise RuntimeError(
+            f"Step 3B FAIL: fine split 120->25 check exceeded 0.01% "
+            f"(pkg={split_err_pkg_f:.5f}%, die={split_err_die_f:.5f}%)"
+        )
 
     # Constant medium from Step 3A csv for completeness
     with STEP3A_CSV.open("r", encoding="utf-8") as fh:
@@ -471,6 +486,11 @@ def main() -> None:
         f"T-dep fine:   pkg={pkg_tf*1000:.3f} um, die={die_tf*1000:.3f} um (t={t_f:.2f}s)"
     )
     print(f"T-dep medium -> fine change: pkg={med_to_fine_pkg:.4f}%, die={med_to_fine_die:.4f}%")
+    if med_to_fine_pkg >= 2.0 or med_to_fine_die >= 2.0:
+        raise RuntimeError(
+            f"Step 3B FAIL: medium->fine warpage change exceeded 2.0% "
+            f"(pkg={med_to_fine_pkg:.4f}%, die={med_to_fine_die:.4f}%)"
+        )
 
     RESULTS_CSV.parent.mkdir(parents=True, exist_ok=True)
     with RESULTS_CSV.open("w", newline="", encoding="utf-8") as fh:

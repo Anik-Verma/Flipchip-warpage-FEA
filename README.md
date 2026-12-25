@@ -44,6 +44,26 @@ superposition, volume-averaged corner interface stress extraction, and a
   is tracked only to demonstrate mesh divergence at the sharp bimaterial corner
   and is not reported as a design metric.
 
+## Key Findings
+
+1. **Die thickness drives a warpage-versus-shear trade-off.** Thickening the
+   die from `0.20 mm` to `0.70 mm` lowers mean die warpage from `52.04 um` to
+   `36.77 um` (`99.946%` of total die-warpage variation) and reduces compressive
+   corner peel stress magnitude (`-22.97` to `-6.82 MPa`), but raises mean
+   corner shear from `35.53 MPa` to `39.26 MPa` (`60.851%` of shear variation).
+2. **Underfill CTE below `Tg` mainly affects corner shear, with a small
+   warpage interaction.** Lowering underfill CTE from `40` to `25 ppm/K` cuts
+   corner shear by `2.47–2.75 MPa` at every die thickness (`39.080%` of shear
+   variation) while changing die warpage by `0.10–0.61 um` (`0.004%` main
+   effect). Because higher CTE slightly decreases warpage on thin dies
+   (`0.20–0.35 mm`) and slightly increases it on thick dies (`0.50–0.70 mm`),
+   `(0.20 mm, 30 ppm/K)` sits on the Pareto frontier alongside the four
+   `25 ppm/K` designs.
+3. **Peak corner stresses diverge; volume-averaged stresses converge.** Across
+   `S1 → S2 → S3`, peak integration-point `szz` grows `15.32 → 37.15 → 75.38 MPa`
+   at the sharp bimaterial corner, while volume-averaged `szz` and shear over
+   `a = 0.2 mm` change by only `0.528%` and `0.527%` from `S2` to `S3`.
+
 ## Verification
 
 ### 1. Bi-Material Strip Benchmark (Timoshenko, 1925)
@@ -53,9 +73,9 @@ substrate strip (`-2.09957120e-03 1/mm` for `dT = -140 K`). `results/benchmark.c
 
 | Level | Elements | Nodes | FEA curvature (1/mm) | Analytical (1/mm) | Error (%) | Solve time (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| coarse | 40 | 393 | -2.10031586e-03 | -2.09957120e-03 | -0.0355 | 0.128 |
-| medium | 320 | 2117 | -2.10051559e-03 | -2.09957120e-03 | -0.0450 | 0.247 |
-| fine | 2560 | 13401 | -2.10047294e-03 | -2.09957120e-03 | -0.0429 | 1.346 |
+| coarse | 40 | 393 | -2.10031586e-03 | -2.09957120e-03 | -0.0355 | 0.243 |
+| medium | 320 | 2117 | -2.10051559e-03 | -2.09957120e-03 | -0.0450 | 0.238 |
+| fine | 2560 | 13401 | -2.10047297e-03 | -2.09957120e-03 | -0.0430 | 1.778 |
 
 Medium-to-fine curvature change: `0.0020%`.
 
@@ -65,9 +85,9 @@ Constant-property package (`results/warpage.csv`):
 
 | Level | Elements | Nodes | Package warpage (mm) | Die warpage (mm) | Solve time (s) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| coarse | 624 | 3349 | 1.12932000e-01 | 4.90012800e-02 | 0.783 |
-| medium | 3584 | 17235 | 1.12694000e-01 | 4.89855800e-02 | 2.881 |
-| fine | 11808 | 53595 | 1.12622000e-01 | 4.89846600e-02 | 14.256 |
+| coarse | 624 | 3349 | 1.12932000e-01 | 4.90012800e-02 | 0.475 |
+| medium | 3584 | 17235 | 1.12694000e-01 | 4.89855800e-02 | 2.724 |
+| fine | 11808 | 53595 | 1.12622000e-01 | 4.89846600e-02 | 13.915 |
 
 Medium-to-fine change: package `0.0639%`, die `0.0019%`.
 
@@ -88,7 +108,17 @@ Cold two-interval vs Step 3A fine: package `0.00036%`, die `0.00001%`.
 Split `120 -> 25 °C` interval check: medium `0.00010%`/`0.00021%`, fine
 `0.00000%`/`0.00023%`.
 
-### 3. Corner Stress Convergence & Equilibrium
+### 3. Stress Mesh Divisions & Corner Stress Convergence
+
+Stress mesh levels use block boundaries at `x, y = 4.8` and `5.2 mm` with
+uniform spacing (`edge_progression = 1.0`):
+
+| Level | 0–4.8 mm | 4.8–5.0 mm | 5.0–5.2 mm | 5.2–10.0 mm | z: substrate, underfill, die | Elements |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| S1 | 12 | 2 | 2 | 8 | 4, 2, 3 | 3284 |
+| S2 | 16 | 4 | 4 | 10 | 4, 4, 3 | 7424 |
+| S3 | 20 | 8 | 8 | 12 | 6, 6, 4 | 21664 |
+| S3L | 18 | 6 | 6 | 11 | 5, 6, 4 | 14165 |
 
 `results/corner_stress.csv`:
 
@@ -108,7 +138,7 @@ Symmetry (`txz` vs `tyz`): `0.0000%`. S3 die warpage vs Step 3B fine: `0.0100%`.
 
 - Baseline `(0.50 mm, 30e-6)` vs Step 3C `S2`: `szz` `1.69e-06%`, shear
   `7.14e-07%`, die warpage `0.0%`.
-- Force balance residual across all 12 cases: max `1.380e-06%`.
+- Force balance residual across all 12 cases: max `1.381e-06%`.
 - Symmetry (`txz` vs `tyz`) across all 12 cases: max `1.88e-13%`.
 - `S3L` mesh check vs `S2`:
   - `(0.20 mm, 40e-6)`: die warpage `0.001%`, `szz` `0.199%`, shear `0.371%`.
@@ -124,20 +154,20 @@ Symmetry (`txz` vs `tyz`): `0.0000%`. S3 die warpage vs Step 3B fine: `0.0100%`.
 
 ### 12-Case DOE (`S2` Mesh, `a = 0.2 mm`, `results/doe.csv`)
 
-| Die thickness (mm) | UF CTE below Tg (1/K) | Package warpage (mm) | Die warpage (mm) | szz (MPa) | Shear (MPa) |
+| Die thickness (mm) | UF CTE below Tg (ppm/K) | Package warpage (um) | Die warpage (um) | szz (MPa) | Shear (MPa) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.20 | 2.500000e-05 | 1.15355800e-01 | 5.23103900e-02 | -22.138799 | 34.430822 |
-| 0.20 | 3.000000e-05 | 1.14782000e-01 | 5.21058300e-02 | -22.765448 | 35.253266 |
-| 0.20 | 4.000000e-05 | 1.13634600e-01 | 5.16967200e-02 | -24.018746 | 36.898155 |
-| 0.35 | 2.500000e-05 | 1.12188700e-01 | 5.04918600e-02 | -22.162147 | 36.433449 |
-| 0.35 | 3.000000e-05 | 1.11992600e-01 | 5.04587100e-02 | -22.999655 | 37.320425 |
-| 0.35 | 4.000000e-05 | 1.11600300e-01 | 5.03924100e-02 | -24.674669 | 39.094377 |
-| 0.50 | 2.500000e-05 | 1.01334800e-01 | 4.49979600e-02 | -16.470043 | 37.133707 |
-| 0.50 | 3.000000e-05 | 1.01291400e-01 | 4.50353000e-02 | -17.407434 | 38.041417 |
-| 0.50 | 4.000000e-05 | 1.01204400e-01 | 4.51097900e-02 | -19.282216 | 39.856838 |
-| 0.70 | 2.500000e-05 | 8.50437000e-02 | 3.66696900e-02 | -5.491331 | 38.033627 |
-| 0.70 | 3.000000e-05 | 8.50774000e-02 | 3.67427200e-02 | -6.487510 | 38.951013 |
-| 0.70 | 4.000000e-05 | 8.51449000e-02 | 3.68888800e-02 | -8.479866 | 40.785786 |
+| 0.20 | 25 | 115.36 | 52.31 | -22.14 | 34.43 |
+| 0.20 | 30 | 114.78 | 52.11 | -22.77 | 35.25 |
+| 0.20 | 40 | 113.63 | 51.70 | -24.02 | 36.90 |
+| 0.35 | 25 | 112.19 | 50.49 | -22.16 | 36.43 |
+| 0.35 | 30 | 111.99 | 50.46 | -23.00 | 37.32 |
+| 0.35 | 40 | 111.60 | 50.39 | -24.67 | 39.09 |
+| 0.50 | 25 | 101.33 | 45.00 | -16.47 | 37.13 |
+| 0.50 | 30 | 101.29 | 45.04 | -17.41 | 38.04 |
+| 0.50 | 40 | 101.20 | 45.11 | -19.28 | 39.86 |
+| 0.70 | 25 | 85.04 | 36.67 | -5.49 | 38.03 |
+| 0.70 | 30 | 85.08 | 36.74 | -6.49 | 38.95 |
+| 0.70 | 40 | 85.14 | 36.89 | -8.48 | 40.79 |
 
 Two-way sum-of-squares share of variation (deterministic runs; no p-values):
 
@@ -174,7 +204,12 @@ python -m src.doe
 ```
 
 `src/doe.py` resumes from `results/doe.csv` (skipping completed cases) and
-deletes large solver files after extracting metrics.
+deletes large solver files after extracting metrics. All five scripts raise a
+`RuntimeError` if any verification pass criterion fails.
+
+> **Warning:** Delete `results/doe.csv` before rerunning `python -m src.doe`
+> after any geometry, material, mesh, or solver change; otherwise existing
+> rows will be reused without recomputing them.
 
 ## Limitations
 

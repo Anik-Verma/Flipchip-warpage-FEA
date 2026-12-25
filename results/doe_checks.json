@@ -4,7 +4,7 @@
     "shear_pct": 7.141615497722747e-07,
     "die_warpage_pct": 0.0
   },
-  "max_force_balance_pct": 1.3801490508406978e-06,
+  "max_force_balance_pct": 1.3806328819146966e-06,
   "max_symmetry_diff_pct": 1.8847626386095534e-13,
   "s3l_checks": [
     {
@@ -19,9 +19,9 @@
         "txz_mpa": 26.09093543867184,
         "tyz_mpa": 26.090935438671863,
         "shear_mpa": 36.89815475237055,
-        "force_balance_pct": 3.837294625604956e-07,
+        "force_balance_pct": 3.66535973528724e-07,
         "sym_diff_pct": 9.53166122006603e-14,
-        "solve_time_s": 13.801426999969408
+        "solve_time_s": 13.416867199994158
       },
       "s3l": {
         "die_thickness_mm": 0.2,
@@ -32,9 +32,9 @@
         "txz_mpa": 25.99440995451396,
         "tyz_mpa": 25.994409954513873,
         "shear_mpa": 36.76164710355977,
-        "force_balance_pct": 2.6571551586723914e-07,
+        "force_balance_pct": 2.674782181397399e-07,
         "sym_diff_pct": 3.280133245586736e-13,
-        "solve_time_s": 35.757668099948205
+        "solve_time_s": 34.64778820006177
       },
       "die_warpage_diff_pct": 0.0005803042419112122,
       "szz_diff_pct": 0.19948925247214092,
@@ -52,9 +52,9 @@
         "txz_mpa": 26.893835644531215,
         "tyz_mpa": 26.893835644531254,
         "shear_mpa": 38.03362711272904,
-        "force_balance_pct": 5.237114388384416e-08,
+        "force_balance_pct": 5.6747519872334326e-08,
         "sym_diff_pct": 1.4531155385696063e-13,
-        "solve_time_s": 13.988333499990404
+        "solve_time_s": 14.831295099982526
       },
       "s3l": {
         "die_thickness_mm": 0.7,
@@ -65,9 +65,9 @@
         "txz_mpa": 26.783143003472283,
         "tyz_mpa": 26.78314300347219,
         "shear_mpa": 37.87708407848851,
-        "force_balance_pct": 1.4327936976245113e-07,
+        "force_balance_pct": 1.4122807670020747e-07,
         "sym_diff_pct": 3.4488318132355754e-13,
-        "solve_time_s": 32.92532909999136
+        "solve_time_s": 33.98059410008136
       },
       "die_warpage_diff_pct": 0.007089821770057001,
       "szz_diff_pct": 0.7728048809197208,

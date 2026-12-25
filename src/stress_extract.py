@@ -335,6 +335,30 @@ def main() -> None:
     plot_stress_convergence(all_rows, CONVERGENCE_PNG)
     print(f"Saved {RESULTS_CSV} and {CONVERGENCE_PNG}")
 
+    # Enforce Step 3C pass criteria
+    if szz_chg >= 5.0:
+        raise RuntimeError(
+            f"Step 3C FAIL: S2->S3 szz change (a=0.2) {szz_chg:.3f}% >= 5.0%"
+        )
+    if shr_chg >= 5.0:
+        raise RuntimeError(
+            f"Step 3C FAIL: S2->S3 shear change (a=0.2) {shr_chg:.3f}% >= 5.0%"
+        )
+    for r in all_rows:
+        sym_diff = (
+            100.0
+            * abs(float(r["txz"]) - float(r["tyz"]))
+            / max(abs(float(r["txz"])), abs(float(r["tyz"])))
+        )
+        if sym_diff >= 0.5:
+            raise RuntimeError(
+                f"Step 3C FAIL: {r['mesh']} a={r['a']} txz/tyz diff {sym_diff:.4f}% >= 0.5%"
+            )
+    if die_diff >= 1.0:
+        raise RuntimeError(
+            f"Step 3C FAIL: S3 die warpage vs Step 3B fine diff {die_diff:.4f}% >= 1.0%"
+        )
+
 
 if __name__ == "__main__":
     main()
