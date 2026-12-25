@@ -152,3 +152,7 @@ results/            # tables and figures
 - S. Timoshenko, Analysis of bi-metal thermostats, Journal of the Optical Society of America 11 (1925).
 - G. Dhondt, CalculiX CrunchiX User's Manual, https://www.dhondt.de/
 - Gmsh, https://gmsh.info
+
+## License
+
+MIT. See [LICENSE](LICENSE).
