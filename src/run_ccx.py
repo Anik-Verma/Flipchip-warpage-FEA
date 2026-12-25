@@ -133,6 +133,15 @@ def parse_frd_displacements(frd_path: Path) -> dict[int, np.ndarray]:
     return last_disp
 
 
+def _parse_el_header_components(raw_group: str) -> list[str]:
+    """Parse component names from a CalculiX `(elem, integ.pnt., ...)` header."""
+    tokens = [tok.strip().lower() for tok in raw_group.split(",") if tok.strip()]
+    # Strip the leading index columns ('elem', 'integ.pnt.' or similar)
+    if len(tokens) >= 2 and tokens[0].startswith("elem") and "pnt" in tokens[1]:
+        return tokens[2:]
+    return tokens
+
+
 def parse_dat_stresses(
     dat_path: Path,
 ) -> tuple[list[str], dict[tuple[int, int], np.ndarray]]:
@@ -158,7 +167,7 @@ def parse_dat_stresses(
                     last_header = cur_header
                     last_data = cur_data
                 in_block = True
-                cur_header = [tok.strip().lower() for tok in m.group(1).split(",")]
+                cur_header = _parse_el_header_components(m.group(1))
                 cur_data = {}
                 continue
 
@@ -261,7 +270,7 @@ def parse_dat_strains(
                     last_header = cur_header
                     last_data = cur_data
                 in_block = True
-                cur_header = [tok.strip().lower() for tok in m.group(1).split(",")]
+                cur_header = _parse_el_header_components(m.group(1))
                 cur_data = {}
                 continue
             if not in_block:

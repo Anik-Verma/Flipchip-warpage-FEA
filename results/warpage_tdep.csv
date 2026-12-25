@@ -1,0 +1,5 @@
+case,mesh,package_warpage_mm,die_warpage_mm
+constant,medium,1.12694000e-01,4.89855800e-02
+constant,fine,1.12622000e-01,4.89846600e-02
+temperature-dependent,medium,1.01369000e-01,4.50437100e-02
+temperature-dependent,fine,1.01314300e-01,4.50402100e-02
