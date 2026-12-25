@@ -1,0 +1,129 @@
+{
+  "baseline_vs_step3c_s2_pct": {
+    "szz_pct": 1.6859267236233058e-06,
+    "shear_pct": 7.141615497722747e-07,
+    "die_warpage_pct": 0.0
+  },
+  "max_force_balance_pct": 1.3801490508406978e-06,
+  "max_symmetry_diff_pct": 1.8847626386095534e-13,
+  "s3l_checks": [
+    {
+      "die_thickness_mm": 0.2,
+      "uf_cte_below_tg": 4e-05,
+      "s2": {
+        "die_thickness_mm": 0.2,
+        "uf_cte_below_tg": 4e-05,
+        "package_warpage_mm": 0.1136346,
+        "die_warpage_mm": 0.05169672,
+        "szz_mpa": -24.0187463564062,
+        "txz_mpa": 26.09093543867184,
+        "tyz_mpa": 26.090935438671863,
+        "shear_mpa": 36.89815475237055,
+        "force_balance_pct": 3.837294625604956e-07,
+        "sym_diff_pct": 9.53166122006603e-14,
+        "solve_time_s": 13.801426999969408
+      },
+      "s3l": {
+        "die_thickness_mm": 0.2,
+        "uf_cte_below_tg": 4e-05,
+        "package_warpage_mm": 0.1136233,
+        "die_warpage_mm": 0.05169702,
+        "szz_mpa": -23.970926933456006,
+        "txz_mpa": 25.99440995451396,
+        "tyz_mpa": 25.994409954513873,
+        "shear_mpa": 36.76164710355977,
+        "force_balance_pct": 2.6571551586723914e-07,
+        "sym_diff_pct": 3.280133245586736e-13,
+        "solve_time_s": 35.757668099948205
+      },
+      "die_warpage_diff_pct": 0.0005803042419112122,
+      "szz_diff_pct": 0.19948925247214092,
+      "shear_diff_pct": 0.3713316991108542
+    },
+    {
+      "die_thickness_mm": 0.7,
+      "uf_cte_below_tg": 2.5e-05,
+      "s2": {
+        "die_thickness_mm": 0.7,
+        "uf_cte_below_tg": 2.5e-05,
+        "package_warpage_mm": 0.0850437,
+        "die_warpage_mm": 0.036669690000000005,
+        "szz_mpa": -5.491331233320322,
+        "txz_mpa": 26.893835644531215,
+        "tyz_mpa": 26.893835644531254,
+        "shear_mpa": 38.03362711272904,
+        "force_balance_pct": 5.237114388384416e-08,
+        "sym_diff_pct": 1.4531155385696063e-13,
+        "solve_time_s": 13.988333499990404
+      },
+      "s3l": {
+        "die_thickness_mm": 0.7,
+        "uf_cte_below_tg": 2.5e-05,
+        "package_warpage_mm": 0.08503140000000001,
+        "die_warpage_mm": 0.03667229,
+        "szz_mpa": -5.449219399826439,
+        "txz_mpa": 26.783143003472283,
+        "tyz_mpa": 26.78314300347219,
+        "shear_mpa": 37.87708407848851,
+        "force_balance_pct": 1.4327936976245113e-07,
+        "sym_diff_pct": 3.4488318132355754e-13,
+        "solve_time_s": 32.92532909999136
+      },
+      "die_warpage_diff_pct": 0.007089821770057001,
+      "szz_diff_pct": 0.7728048809197208,
+      "shear_diff_pct": 0.4132922004137068
+    }
+  ],
+  "ss_shares": {
+    "die_warpage": {
+      "ss_total": 0.0004273290578701668,
+      "die_thickness_pct": 99.94575757455969,
+      "uf_cte_pct": 0.004429033064354265,
+      "interaction_pct": 0.04981339237595049
+    },
+    "shear": {
+      "ss_total": 37.29479736270315,
+      "die_thickness_pct": 60.85113042901467,
+      "uf_cte_pct": 39.080370943197074,
+      "interaction_pct": 0.06849862778826517
+    },
+    "szz": {
+      "ss_total": 545.8155173188804,
+      "die_thickness_pct": 97.46480089642422,
+      "uf_cte_pct": 2.467615838334264,
+      "interaction_pct": 0.06758326524150166
+    }
+  },
+  "pareto_points": [
+    {
+      "die_thickness_mm": 0.2,
+      "uf_cte_below_tg": 2.5e-05,
+      "die_warpage_um": 52.31039,
+      "shear_mpa": 34.4308217043691
+    },
+    {
+      "die_thickness_mm": 0.2,
+      "uf_cte_below_tg": 3e-05,
+      "die_warpage_um": 52.10583,
+      "shear_mpa": 35.25326610894564
+    },
+    {
+      "die_thickness_mm": 0.35,
+      "uf_cte_below_tg": 2.5e-05,
+      "die_warpage_um": 50.49186,
+      "shear_mpa": 36.43344924263679
+    },
+    {
+      "die_thickness_mm": 0.5,
+      "uf_cte_below_tg": 2.5e-05,
+      "die_warpage_um": 44.99796,
+      "shear_mpa": 37.13370678259028
+    },
+    {
+      "die_thickness_mm": 0.7,
+      "uf_cte_below_tg": 2.5e-05,
+      "die_warpage_um": 36.66969,
+      "shear_mpa": 38.03362711272904
+    }
+  ]
+}
