@@ -1,0 +1,20 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Solver inputs/outputs and scratch data
+*.inp
+*.frd
+*.dat
+*.sta
+*.cvg
+*.12d
+*.rout
+*.eig
+*.msh
+*.npz
+work/
+solver_runs/
